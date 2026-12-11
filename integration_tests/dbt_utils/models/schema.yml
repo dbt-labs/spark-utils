@@ -1,0 +1,14 @@
+version: 2
+
+models:
+  - name: test_deduplicate_nulls
+    data_tests:
+      - dbt_utils.equality:
+          arguments:
+            compare_model: ref('data_deduplicate_nulls_expected')
+
+  - name: test_deduplicate_after_cte
+    data_tests:
+      - dbt_utils.equality:
+          arguments:
+            compare_model: ref('data_deduplicate_expected')
